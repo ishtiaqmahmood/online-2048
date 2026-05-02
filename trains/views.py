@@ -7,9 +7,8 @@ from . models import RawTrain, Train, Station
 
 def trains_search(request):
     if request.method == "POST":
-        checi = request.POST["checiIn"].encode("utf-8")
+        checi = request.POST["checiIn"]
         # Station.objects.create(name = 'name')
-        print (Station.objects.all().values('id', 'name' ))
         # Station.objects.filter(name = "name")[1].delete()
         # train_no = Train.objects.filter(rawtrain__name=checi)
         # print (train_no)

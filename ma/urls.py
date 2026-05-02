@@ -13,7 +13,7 @@ Including another URLconf
     1. Import the include() function: from django.conf.urls import url, include
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
-from django.conf.urls import url
+from django.urls import path, re_path
 from django.contrib import admin
 from t2048.views import show_2048
 from trains.views import trains_search
@@ -21,7 +21,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
-    url(r'^$', show_2048),
-    url(r'^trains', trains_search),
+    path('admin/', admin.site.urls),
+    path('', show_2048),
+    re_path(r'^trains', trains_search),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
